@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>OAuth Redirect</title>
+<style>
+
+    body { font-family: Arial, sans-serif; padding: 30px; }
+
+    code { background: #f4f4f4; padding: 5px; display: block; }
+</style>
+</head>
+<body>
+ 
+  <h2>OAuth Redirect Handler</h2>
+<p id="status">Processing OAuth response...</p>
+ 
+  <script>
+
+    // Extract ?code= and ?state= from URL
+
+    const params = new URLSearchParams(window.location.search);
+
+    const code = params.get("code");
+
+    const state = params.get("state");
+ 
+    if (code) {
+
+      document.getElementById("status").innerHTML = `
+<strong>Authorization Code Received:</strong>
+<code>${code}</code>
+<p>You can now use this code to exchange for a token.</p>
+
+      `;
+ 
+      // OPTIONAL: send code to your backend
+
+      /*
+
+      fetch("https://your-backend.com/zoominfo/oauth", {
+
+        method: "POST",
+
+        headers: { "Content-Type": "application/json" },
+
+        body: JSON.stringify({ code, state })
+
+      });
+
+      */
+
+    } else {
+
+      document.getElementById("status").innerHTML = `
+<strong>No authorization code found.</strong>
+
+      `;
+
+    }
+</script>
+ 
+</body>
+</html>
+
+ 
